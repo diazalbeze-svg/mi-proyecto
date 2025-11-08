@@ -32,6 +32,7 @@
         border-radius: 10px;
         box-shadow: 0 0 15px rgba(0,0,0,0.3);
     }
+    
     header {
       display: flex;
       align-items: center;
@@ -60,12 +61,14 @@
       color: #94a3b8;
       font-size: 14px;
     }
+    
     h1, header h1 {
       font-size: 20px;
       letter-spacing: 0.5px;
       color: var(--text);
       margin: 0;
     }
+    
     h2 {
       background: var(--th-bg);
       padding: 6px 8px;
@@ -74,22 +77,27 @@
       margin-top: 15px;
     }
     .panel{ margin-bottom:12px; }
+
     .panel-general-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
       margin-bottom: 12px;
     }
-    .panel-general-wrapper > div { 
-      margin-bottom: 10px;
-    }
+    .panel-general-wrapper > div { flex: 1 1 300px; }
     .panel-general-wrapper h2 { margin-top: 0; }
     .panel-general-wrapper table { width: 100%; margin:0; }
     .panel-general-wrapper td:first-child { width: 40%; }
+
     .configuracion-modulo-container { max-width: 600px; }
     .configuracion-modulo-container th,
     .configuracion-modulo-container td {
         font-size: 13px;
         padding: 4px 6px;
     }
+    
     .verificacion-corriente-container { max-width: 500px; }
+
     table {
       width: 100%;
       margin: 6px 0 8px 0;
@@ -118,6 +126,7 @@
     }
     textarea { min-height:70px; resize: vertical; }
     input[type="checkbox"]{ accent-color: var(--accent); width:16px;height:16px; margin-right: 8px; vertical-align: middle; }
+
     .verificacion-corriente-table .grupo{ background:var(--panel-head); }
     .verificacion-corriente-table .subheader{ background:var(--th-bg); font-weight:500; font-size: 12px; }
     .verificacion-corriente-table .porcentaje{ font-weight:bold; display:flex; align-items:center; justify-content:center; gap:6px; font-size: 13px; }
@@ -125,6 +134,7 @@
     .verificacion-corriente-table input[type="text"]{ width:100%; min-width: 50px; text-align:center; padding: 3px; }
     .verificacion-corriente-table input[type="text"]:focus{ background:var(--accent); color:#fff; }
     .estado-fijo{ font-weight:bold; font-size: 13px; }
+    
     .alimentacion-dc-ripple { max-width: 500px; }
     .alimentacion-dc-ripple td.param-name{ font-weight:600; background:var(--panel-head); }
     .instrumento-grid{
@@ -135,6 +145,7 @@
       margin-top: 8px;
     }
     .instrumento-grid label{ font-size:13px; }
+    
     .resultado-final-labels {
         margin-top: 10px;
         display: flex;
@@ -142,6 +153,7 @@
         gap: 6px;
     }
     .resultado-final-labels label { font-size: 13px; }
+
     .capture-row {display:flex; gap:10px; align-items:center; margin-top:8px; flex-wrap:wrap;}
     .capture-btn {background: var(--accent); color:#fff; padding:6px 12px; border-radius:6px; border:none; cursor:pointer; font-size:13px;}
     .capture-btn:hover{ background:#1a995a; }
@@ -152,6 +164,7 @@
     #captura_success_check {
       display:none; margin-left:6px; color:#21c378; font-size:0.9em; vertical-align:middle;
       font-weight:600; user-select:none; }
+      
     .img-modal-bg {
       position: fixed; inset:0; width:100vw;height:100vh;
       background: rgba(15,23,42,0.85);
@@ -167,6 +180,7 @@
     .img-modal-box img{ max-width:100%; max-height:80vh; border-radius:6px; border:2px solid #334155; background:#fff; object-fit:contain; display:block; margin-bottom:12px; }
     .img-modal-print-btn{ background:var(--btn-celeste); color:#fff; font-size:15px; border:none; padding:8px 20px; border-radius:8px; cursor:pointer; }
     .img-modal-print-btn:hover{ background:#009bd6; }
+
     #printBtn {
       position: fixed; bottom: 28px; right: 28px; z-index: 1000;
       box-shadow: 0 2px 8px rgba(0,0,0,0.23); border: none; border-radius: 50%;
@@ -182,6 +196,7 @@
     }
     #printBtn:hover span{ opacity:1; }
     #printBtn span::after{ content:"IMPRIMIR"; }
+    
     @media print{
       body { background-color: #fff !important; color: #000 !important; font-size: 9pt; }
       .container { width: 100%; max-width:100%; box-shadow: none !important; padding:0; border:none; margin:0; }
@@ -192,13 +207,20 @@
       .panel { margin-bottom: 8px; }
       th, td { padding: 3px 5px; font-size: 8pt;}
       textarea { min-height: 50px; font-size: 8pt; }
+      
       #section-static-test { page-break-after: always; }
+      
       #printBtn, .file-input, #captura_success_check, .img-modal-bg, #captura_osci_btn { display:none !important; }
       .capture-btn[onclick*="modalTerminales"] { display: none !important; }
+
       .capture-row { display: block !important; margin-top: 8px; }
       #captura_osci_preview_box { display: flex !important; }
       #captura_osci_preview_box img { width: 200px !important; height: auto !important; border: 1px solid #ccc; }
-      body.printing-modal-image > *:not(.print-this-modal) { display: none !important;}
+
+      /* --- Reglas específicas para imprimir solo una imagen del modal --- */
+      body.printing-modal-image > *:not(.print-this-modal) {
+          display: none !important;
+      }
       .print-this-modal {
           display: flex !important;
           position: fixed !important;
@@ -217,6 +239,7 @@
       .print-this-modal .img-modal-box img {
           max-width: 100%; max-height: 100vh; object-fit: contain; border: none !important;
       }
+      
       #modalTerminales.print-this-modal .img-modal-box img {
           height: 12cm;
           width: auto;
@@ -224,43 +247,97 @@
       }
     }
   </style>
-  <script>/* ... script igual que antes ... */</script>
+  <script>
+    function addPrintValues(){
+      document.querySelectorAll("input[type=text]:not([readonly]), input[type=date]:not([readonly]), textarea:not([readonly])").forEach(function(el){
+        if(el && el.value && el.value.toString().trim() !== ""){
+          var span = document.createElement("span");
+          span.className = "print-value";
+          span.textContent = el.value;
+          el.style.display = 'none';
+          el.parentNode.insertBefore(span, el.nextSibling);
+        }
+      });
+    }
+    function removePrintValues(){
+      document.querySelectorAll("span.print-value").forEach(function(s){ s.remove(); });
+      document.querySelectorAll("input[type=text], input[type=date], textarea").forEach(function(el){
+          el.style.display = '';
+      });
+    }
+
+    function toggleModalImg(id) {
+      var modal = document.getElementById(id);
+      if (modal) modal.classList.toggle('active');
+    }
+    
+    function printImageOnly(modalId){
+      var modal = document.getElementById(modalId);
+      if(!modal) return;
+      document.body.classList.add('printing-modal-image');
+      modal.classList.add('print-this-modal');
+      window.print();
+      document.body.classList.remove('printing-modal-image');
+      modal.classList.remove('print-this-modal');
+    }
+
+    window.addEventListener('beforeprint', function() {
+        if (!document.body.classList.contains('printing-modal-image')) {
+            addPrintValues();
+        }
+    });
+    window.addEventListener('afterprint', function() {
+        if (!document.body.classList.contains('printing-modal-image')) {
+            removePrintValues();
+        }
+    });
+    
+    document.addEventListener('DOMContentLoaded', function(){
+      var fileInput = document.getElementById('captura_osci_input');
+      var captureBtn = document.getElementById('captura_osci_btn');
+      var previewImg = document.getElementById('captura_osci_preview_img');
+      var modalImg = document.getElementById('modalCapturaOsciloImg');
+      var previewBox = document.getElementById('captura_osci_preview_box');
+      var successCheck = document.getElementById('captura_success_check');
+
+      if(captureBtn){
+        captureBtn.addEventListener('click', function(e){ e.preventDefault(); fileInput.click(); });
+      }
+      if(fileInput){
+        fileInput.addEventListener('change', function(){
+          var file = this.files && this.files[0];
+          if(!file) {
+            previewBox.style.display = 'none';
+            successCheck.style.display = 'none';
+            return;
+          }
+          if(file.type.startsWith('image/')){
+            var reader = new FileReader();
+            reader.onload = function(e){
+              previewImg.src = e.target.result;
+              modalImg.src = e.target.result;
+              previewBox.style.display = 'flex';
+              successCheck.style.display = 'inline-block';
+            };
+            reader.readAsDataURL(file);
+          } else {
+            alert('Por favor, seleccione un archivo de imagen.');
+            this.value = '';
+          }
+        });
+      }
+      
+      window.addEventListener('keyup', function(e){
+        if(e.key === 'Escape'){
+          document.querySelectorAll('.img-modal-bg.active').forEach(function(m){ m.classList.remove('active'); });
+        }
+      });
+    });
+  </script>
 </head>
 <body>
   <div class="container">
+
     <header>
       <div class="header-left">
-        <img src="data:image/png;base64,iVBORw0K..." alt="Logo">
-        <div class="header-subtitle">Instrumentación y Control</div>
-      </div>
-      <div class="header-center">
-        <h1>Planilla de Control - Unidades de Alarma</h1>
-      </div>
-      <div class="header-right"></div>
-    </header>
-    <div class="panel-general-wrapper">
-      <div class="panel-general">
-        <h2>Datos Generales</h2>
-        <table>
-          <tbody>
-            <tr><td>Nro de protocolo:</td><td><input type="text" name="protocolo_num"></td></tr>
-            <tr><td>OT Nro:</td><td><input type="text" name="ot_num" placeholder="Ej. OT756879"></td></tr>
-            <tr><td>Fecha:</td><td><input type="date" name="fecha"></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="panel-identificacion">
-        <h2>Identificación del equipo</h2>
-        <table>
-          <tbody>
-            <tr><td>Modelo:</td><td><input type="text" name="modelo" placeholder="Ej. ABB 55PA1000"></td></tr>
-            <tr><td>Nro de serie:</td><td><input type="text" name="serie_num"></td></tr>
-            <tr><td>&nbsp;</td><td><input type="text" style="background:transparent; border-color:transparent;" readonly></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-    <!-- ... El resto de la página sigue igual ... -->
-  </div>
-</body>
-</html>
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAApAAAAGDCAYAAAA9N+s6AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAEXRFWHRTb2Z0d2FyZQBTbmlwYXN0ZV0Xzt0AACAASURBVHic7d17fFzVnf/x/221iV4Qo/vBfWBjY21s0xRsG2w249jE2NjGwMaEsU1JSUm8SSpJSr1k0iRNktS+JC0paVPaJEnjJEmakjQmcdu+Zdu2bdvGtm2n/u79ub/f27ZtI27b9vj+er3X6+fO3HN/59xz7j3fub977m++BEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQ
