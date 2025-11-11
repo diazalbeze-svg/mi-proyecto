@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Planilla de Control - Unidades de Alarma</title>
+  <style>
+    :root{
+      --bg-page:#0f172a;
+      --panel-bg:#1e293b;
+      --panel-head:#334155;
+      --th-bg:#293753;
+      --border:#475569;
+      --text:#e5e7eb;
+      --input-bg:#334155;
+      --accent:#21c378;
+      --btn-celeste: #1ec6ea;
+      --btn-print-grey: #7f8c8d;
+    }
+    body{
+      font-family: Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text);
+      margin: 0;
+      padding: 10px;
+    }
+    .container {
+        max-width: 980px;
+        margin: auto;
+        background: var(--panel-bg);
+        padding: 15px 12px;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+    
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px;
+      border: 1px solid #3270d6;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      background-color: #3270d6;
+    }
+    .header-left, .header-right {
+      flex: 1 1 200px;
+    }
+    .header-center {
+      flex: 2 1 auto;
+      text-align: center;
+    }
+    .header-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .header-left svg { height: 38px; }
+    .header-subtitle {
+      font-weight: normal;
+      color: #282828;
+      font-size: 14px;
+    }
+    .header-right {
+      display: flex;
+      justify-content: flex-end;
+    }
+    .header-info-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 8px;
+      align-items: center;
+      font-size: 13px;
+    }
+    .header-info-grid input {
+      padding: 4px 6px;
+      font-size: 13px;
+      width: 70px;
+    }
+    
+    h1, header h1 {
+      font-size: 20px;
+      letter-spacing: 0.5px;
+      line-height: 1.3;
+      color: var(--text);
+      margin: 0;
+    }
+    
+    h2 {
+      background: var(--th-bg);
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 17px;
+      margin-top: 15px;
+    }
+    .panel{ margin-bottom:12px; }
+
+    .panel-identificacion {
+      max-width: 370px;
+      margin-left: 0;
+      margin-right: auto;
+      margin-bottom: 12px;
+    }
+    .panel-identificacion h2 {
+      margin-top: 0;
+      text-align: left;
+    }
+    .panel-identificacion table {
+      width: 100%;
+      margin: 0;
+    }
+    .panel-identificacion td:first-child {
+      width: 150px;
+    }
+
+    .configuracion-modulo-container { max-width: 600px; margin: auto; }
+    .configuracion-modulo-container h2 { text-align: center; }
+    .configuracion-modulo-container th,
+    .configuracion-modulo-container td {
+        font-size: 13px;
+        padding: 4px 6px;
+    }
+    
+    .verificacion-corriente-container { 
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .verificacion-corriente-container h2 {
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      margin: 6px 0 8px 0;
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 5px 7px;
+      font-size: 14px;
+      vertical-align: middle;
+    }
+    th {
+      background: var(--th-bg);
+      font-weight: bold;
+      text-align: center;
+    }
+    input[type="text"], input[type="date"], textarea {
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 5px 7px;
+      font-size: 14px;
+      box-sizing: border-box;
+      width: 100%;
+    }
+    textarea { min-height:70px; resize: vertical; }
+    input[type="checkbox"]{ accent-color: var(--accent); width:16px;height:16px; margin-right: 8px; vertical-align: middle; }
+
+    #section-static-test > h2 {
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+    .prueba-estatica-table {
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .prueba-estatica-table th, .prueba-estatica-table td {
+      text-align: center;
+    }
+    .prueba-estatica-table input[type="text"]{
+      text-align: center;
+    }
+
+    .verificacion-corriente-table .grupo{ background:var(--panel-head); }
+    .verificacion-corriente-table .subheader{ background:var(--th-bg); font-weight:500; font-size: 12px; }
+    .verificacion-corriente-table .porcentaje{ font-weight:bold; display:flex; align-items:center; justify-content:center; gap:6px; font-size: 13px; }
+    .verificacion-corriente-table .flecha{ font-size:14px; }
+    .verificacion-corriente-table input[type="text"]{ width:100%; min-width: 50px; text-align:center; padding: 3px; }
+    .verificacion-corriente-table input[type="text"]:focus{ background:var(--accent); color:#fff; }
+    .estado-fijo{ font-weight:bold; font-size: 13px; }
+    
+    .alimentacion-dc-ripple {
+      max-width: 550px;
+      margin: auto;
+    }
+    .alimentacion-dc-ripple h2 {
+      text-align: center;
+    }
+    .alimentacion-dc-ripple .capture-row {
+        justify-content: center;
+        margin-top: 15px;
+    }
+    .alimentacion-dc-ripple td.param-name{ font-weight:600; background:var(--panel-head); }
+    
+    .instrumento-grid{
+      display:grid;
+      grid-template-columns: auto 1fr auto 1fr;
+      gap:5px 10px;
+      align-items:center;
+      margin-top: 8px;
+    }
+    .instrumento-grid label{ font-size:13px; }
+    
+    .resultado-final-labels {
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+    .resultado-final-labels label { font-size: 13px; }
+
+    .capture-row {display:flex; gap:10px; align-items:center; margin-top:8px; flex-wrap:wrap;}
+    .capture-btn {background: var(--accent); color:#fff; padding:6px 12px; border-radius:6px; border:none; cursor:pointer; font-size:13px;}
+    .capture-btn:hover{ background:#1a995a; }
+    .file-input { display:none; }
+    .capture-preview img {
+      width:100px; height:70px; object-fit:cover; border-radius:5px; border:1px solid var(--border);
+      background:#fff; cursor:pointer;}
+    #captura_success_check {
+      display:none; margin-left:6px; color:#21c378; font-size:0.9em; vertical-align:middle;
+      font-weight:600; user-select:none; }
+      
+    .img-modal-bg {
+      position: fixed; inset:0; width:100vw;height:100vh;
+      background: rgba(15,23,42,0.85);
+      display:none; align-items:center; justify-content:center;
+      z-index:3000;
+    }
+    .img-modal-bg.active{ display:flex; }
+    .img-modal-box{
+      background:var(--panel-bg); border-radius:10px; padding:14px 18px;
+      box-shadow:0 8px 32px rgba(0,0,0,0.55); max-width:900px; width:94%;
+      display:flex; flex-direction:column; align-items:center;
+    }
+    .img-modal-box img{ max-width:100%; max-height:80vh; border-radius:6px; border:2px solid #334155; background:#fff; object-fit:contain; display:block; margin-bottom:12px; }
+    .img-modal-print-btn{ background:var(--btn-celeste); color:#fff; font-size:15px; border:none; padding:8px 20px; border-radius:8px; cursor:pointer; }
+    .img-modal-print-btn:hover{ background:#009bd6; }
+
+    #printBtn {
+      position: fixed; bottom: 28px; right: 28px; z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.23); border: none; border-radius: 50%;
+      width: 56px; height: 56px; display: flex; align-items: center; justify-content: center;
+      font-size: 22px; cursor: pointer; transition: background 0.2s, box-shadow 0.2s;
+      background: var(--btn-print-grey); color: #fff;
+    }
+    #printBtn:hover{ background:#616a6b; box-shadow:0 4px 12px rgba(0,0,0,0.35);}
+    #printBtn span {
+      font-size:13px; position:absolute; bottom:-26px; border-radius:6px;
+      background: var(--btn-print-grey); color:#fff; opacity:0; pointer-events:none; padding:2px 10px;
+      transition:opacity .15s;
+    }
+    #printBtn:hover span{ opacity:1; }
+    #printBtn span::after{ content:"IMPRIMIR"; }
+    
+    @media print{
+      body { background-color: #fff !important; color: #000 !important; font-size: 9pt; }
+      .container { width: 100%; max-width:100%; box-shadow: none !important; padding:0; border:none; margin:0; }
+      header { border-color: #ccc !important; padding: 8px; margin-bottom: 15px; }
+      header img { background: #fff !important; }
+      header h1 { font-size: 16pt; }
+      h2 { font-size: 12pt; padding: 4px 6px; margin-top: 12px; background: #eee !important; color: #000 !important; border: 1px solid #ccc; }
+      .panel { margin-bottom: 8px; }
+      th, td { padding: 3px 5px; font-size: 8pt;}
+      textarea { min-height: 50px; font-size: 8pt; }
+      
+      #section-static-test { page-break-after: always; }
+      
+      #printBtn, .file-input, #captura_success_check, #captura_osci_btn,
+      .capture-btn[onclick*="modalTerminales"], .img-modal-bg:not(.print-this-modal) { 
+        display:none !important; 
+      }
+
+      .capture-row { display: block !important; margin-top: 8px; }
+      #captura_osci_preview_box { display: flex !important; }
+      #captura_osci_preview_box img { width: 200px !important; height: auto !important; border: 1px solid #ccc; }
+
+      /* --- Reglas para imprimir solo una imagen del modal --- */
+      body.printing-modal-image > *:not(.print-this-modal) {
+          display: none !important;
+      }
+      .print-this-modal {
+          display: block !important;
+          position: static !important;
+          width: 100%;
+          height: auto;
+          background: #fff !important;
+      }
+      .print-this-modal .img-modal-box {
+          box-shadow: none !important; 
+          padding: 0 !important; 
+          border: none !important;
+          background: #fff !important;
+          width: auto;
+          display: block !important;
+      }
+      .print-this-modal .img-modal-box > *:not(img) { 
+          display: none !important;
+      }
+      .print-this-modal .img-modal-box img {
+          width: 100%;
+          height: auto;
+          max-width: 100%; 
+          max-height: none;
+          object-fit: contain; 
+          border: none !important;
+      }
+      
+      #modalTerminales.print-this-modal .img-modal-box img {
+          height: 14cm; /* Mitad de una A4 es ~14.8cm */
+          width: auto;
+          margin: 0 auto; /* Centrar la imagen si es más angosta que la página */
+      }
+    }
+  </style>
+  <script>
+    function addPrintValues(){
+      document.querySelectorAll("input[type=text]:not([readonly]), input[type=date]:not([readonly]), textarea:not([readonly])").forEach(function(el){
+        if(el && el.value && el.value.toString().trim() !== ""){\n          var span = document.createElement("span");
+          span.className = "print-value";
+          span.textContent = el.value;
+          el.style.display = 'none';
+          el.parentNode.insertBefore(span, el.nextSibling);
+        }
+      });
+    }
+    function removePrintValues(){
+      document.querySelectorAll("span.print-value").forEach(function(s){ s.remove(); });
+      document.querySelectorAll("input[type=text], input[type=date], textarea").forEach(function(el){
+          el.style.display = '';
+      });
+    }
+
+    function toggleModalImg(id) {
+      var modal = document.getElementById(id);
+      if (modal) modal.classList.toggle('active');
+    }
+    
+    function printImageOnly(modalId){
+      var modal = document.getElementById(modalId);
+      if(!modal) return;
+      
+      document.body.classList.add('printing-modal-image');
+      modal.classList.add('print-this-modal');
+
+      window.print();
+      
+      setTimeout(function() {
+        document.body.classList.remove('printing-modal-image');
+        modal.classList.remove('print-this-modal');
+      }, 100);
+    }
+
+    window.addEventListener('beforeprint', function() {
+        if (!document.body.classList.contains('printing-modal-image')) {
+            addPrintValues();
+        }
+    });
+    window.addEventListener('afterprint', function() {
+        if (!document.body.classList.contains('printing-modal-image')) {
+            removePrintValues();
+        }
+    });
+    
+    document.addEventListener('DOMContentLoaded', function(){
+      var modalTerminales = document.getElementById('modalTerminales');
+      var modalCaptura = document.getElementById('modalCapturaOscilo');
+      if (modalTerminales) document.body.appendChild(modalTerminales);
+      if (modalCaptura) document.body.appendChild(modalCaptura);
+
+      var fileInput = document.getElementById('captura_osci_input');
+      var captureBtn = document.getElementById('captura_osci_btn');
+      var previewImg = document.getElementById('captura_osci_preview_img');
+      var modalImg = document.getElementById('modalCapturaOsciloImg');
+      var previewBox = document.getElementById('captura_osci_preview_box');
+      var successCheck = document.getElementById('captura_success_check');
+
+
+      if(captureBtn){
+        captureBtn.addEventListener('click', function(e){ e.preventDefault(); fileInput.click(); });
+      }
+      if(fileInput){
+        fileInput.addEventListener('change', function(){
+          var file = this.files && this.files[0];
+          if(!file) {
+            previewBox.style.display = 'none';
+            successCheck.style.display = 'none';
+            return;
+          }
+          if(file.type.startsWith('image/')){
+            var reader = new FileReader();
+            reader.onload = function(e){
+              previewImg.src = e.target.result;
+              modalImg.src = e.target.result;
+              previewBox.style.display = 'flex';
+              successCheck.style.display = 'inline-block';
+            };
+            reader.readAsDataURL(file);
+          } else {
+            alert('Por favor, seleccione un archivo de imagen.');
+            this.value = '';
+          }
+        });
+      }
+      
+      window.addEventListener('keyup', function(e){
+        if(e.key === 'Escape'){
+          document.querySelectorAll('.img-modal-bg.active').forEach(function(m){ m.classList.remove('active'); });
+        }
+      });
+    });
+  </script>
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <div class="header-left">
+        <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 300 57.3" enable-background="new 0 0 300 57.3" xml:space="preserve" role="img" aria-labelledby="svgTitle">
+          <title id="svgTitle">Logo Nucleoeléctrica Argentina S.A.</title>
+          <g>
+            <path fill-rule="evenodd" clip-rule="evenodd" fill="#3C3C3B" d="M289.7,52.3v-1.8h1.5l-1.5-4v-2.6h1.2l4.4,10.9h-2.4l-0.9-2.5
+		H289.7L289.7,52.3z M296.4,54.8v-2.1h2.1v2.1H296.4z M289.7,43.9v2.6l0,0l-1.5,4h1.5v1.8h-2.1l-0.9,2.5h-2.4l4.2-10.9H289.7
+		L289.7,43.9z M260.1,52.3v-1.8h1.5l-1.5-4v-2.6h1.2l4.4,10.9h-2.4l-0.9-2.5H260.1L260.1,52.3z M270.5,51.3l2.1-0.2
+		c0.1,0.7,0.4,1.3,0.8,1.6c0.4,0.3,0.9,0.5,1.6,0.5c0.7,0,1.3-0.2,1.6-0.4c0.4-0.3,0.5-0.7,0.5-1.1c0-0.3-0.1-0.5-0.2-0.7
+		c-0.2-0.2-0.4-0.3-0.8-0.4c-0.3-0.1-0.9-0.3-1.8-0.5c-1.2-0.3-2-0.7-2.5-1.1c-0.7-0.6-1-1.3-1-2.2c0-0.6,0.2-1.1,0.5-1.6
+		c0.3-0.4,0.8-0.8,1.4-1.1c0.6-0.3,1.3-0.4,2.1-0.4c1.4,0,2.4,0.3,3.1,0.9c0.7,0.6,1,1.4,1.1,2.4l-2.2,0.1c-0.1-0.6-0.3-1-0.6-1.2
+		c-0.3-0.2-0.8-0.4-1.4-0.4c-0.6,0-1.2,0.2-1.5,0.4c-0.2,0.2-0.3,0.4-0.3,0.7c0,0.2,0.1,0.4,0.3,0.7c0.3,0.2,0.9,0.4,2,0.7
+		c1.1,0.2,1.9,0.5,2.4,0.8c0.5,0.3,0.9,0.6,1.2,1.1c0.3,0.4,0.4,1,0.4,1.7c0,0.6-0.2,1.2-0.5,1.7c-0.3,0.6-0.8,0.9-1.5,1.2
+		c-0.6,0.3-1.4,0.4-2.4,0.4c-1.4,0-2.5-0.3-3.2-0.9C271,53.4,270.6,52.5,270.5,51.3L270.5,51.3z M281.1,54.8v-2.1h2.1v2.1H281.1z
+		M260.1,43.9v2.6H260l-1.5,4h1.5v1.8h-2.2l-0.9,2.5h-2.3l4.2-10.9H260.1L260.1,43.9z M191.7,50.8v-2.3c0.7-0.1,1.2-0.1,1.4-0.2
+		c0.3-0.1,0.5-0.2,0.6-0.4c0.2-0.2,0.2-0.5,0.2-0.8c0-0.3-0.1-0.6-0.3-0.8c-0.2-0.3-0.5-0.4-0.8-0.4c-0.2,0-0.5-0.1-1.1-0.1v-1.8
+		h0.2c1.2,0,2,0.1,2.5,0.3c0.5,0.2,0.9,0.6,1.3,1.1c0.3,0.5,0.5,1.1,0.5,1.7c0,0.8-0.2,1.5-0.7,2c-0.5,0.6-1.2,0.9-2.1,1
+		c0.5,0.3,0.9,0.6,1.2,0.9c0.3,0.3,0.7,0.9,1.3,1.7l1.3,2.2h-2.6l-1.6-2.4C192.3,51.6,191.9,51.1,191.7,50.8L191.7,50.8z
+		M203.3,50.8V49h4.7v4.3c-0.5,0.4-1.1,0.8-2,1.2c-0.9,0.3-1.8,0.5-2.7,0.5c-1.2,0-2.1-0.2-3-0.7c-0.8-0.5-1.5-1.2-1.9-2.1
+		c-0.4-0.9-0.6-1.8-0.6-2.9c0-1.1,0.2-2.1,0.7-3c0.5-0.9,1.2-1.6,2.1-2c0.7-0.4,1.6-0.6,2.6-0.6c1.4,0,2.4,0.3,3.1,0.8
+		c0.8,0.6,1.3,1.3,1.5,2.3l-2.1,0.4c-0.2-0.6-0.5-1-0.9-1.3c-0.4-0.3-0.9-0.4-1.6-0.4c-0.9,0-1.7,0.3-2.3,0.9
+		c-0.6,0.6-0.8,1.5-0.8,2.7c0,1.3,0.3,2.2,0.8,2.9c0.6,0.6,1.4,0.9,2.3,0.9c0.5,0,0.9-0.1,1.4-0.3c0.5-0.2,0.8-0.4,1.2-0.6v-1.4
+		H203.3L203.3,50.8z M210.1,54.8V43.9h8.1v1.8h-5.9v2.4h5.4V50h-5.4v3h6.1v1.8H210.1L210.1,54.8z M220.3,54.8V43.9h2.1l4.5,7.3v-7.3
+	
+h2v10.9h-2.2l-4.4-7.1v7.1H220.3L220.3,54.8z M233.7,54.8v-9.1h-3.2v-1.8h8.6v1.8h-3.2v9.1H233.7L233.7,54.8z M240.5,54.8V43.9h2.2
+		v10.9H240.5L240.5,54.8z M244.8,54.8V43.9h2.1l4.5,7.3v-7.3h2v10.9h-2.2l-4.4-7.1v7.1H244.8z M191.7,43.9v1.8c-0.2,0-0.4,0-0.5,0
+		h-1.7v2.8h1.6c0.2,0,0.4,0,0.6,0v2.3h-0.1c-0.2-0.2-0.4-0.3-0.6-0.4c-0.3-0.1-0.6-0.1-1.1-0.1h-0.5v4.6h-2.2V43.9H191.7L191.7,43.9
+		z M180.5,52.3v-1.8h1.5l-1.5-4v-2.6h1.2l4.4,10.9h-2.4l-0.9-2.5H180.5z M180.5,43.9v2.6l0,0l-1.5,4h1.5v1.8h-2.1l-0.9,2.5h-2.3
+		l4.2-10.9H180.5L180.5,43.9z M165.3,52.3v-1.8h1.5l-1.5-4v-2.6h1.2l4.3,10.9h-2.4l-0.9-2.5H165.3z M165.3,43.9v2.6l0,0l-1.5,4h1.5
+		v1.8h-2.1l-0.9,2.5h-2.4l4.2-10.9H165.3L165.3,43.9z M139.2,50.8v-2.3c0.7-0.1,1.2-0.1,1.4-0.2c0.3-0.1,0.5-0.2,0.6-0.4
+		c0.1-0.2,0.2-0.5,0.2-0.8c0-0.3-0.1-0.6-0.3-0.8c-0.2-0.3-0.5-0.4-0.8-0.4c-0.1,0-0.5-0.1-1.1-0.1v-1.8h0.2c1.2,0,2,0.1,2.6,0.3
+		c0.5,0.2,0.9,0.6,1.3,1.1c0.3,0.5,0.5,1.1,0.5,1.7c0,0.8-0.2,1.5-0.7,2c-0.5,0.6-1.2,0.9-2.1,1
+		c0.5,0.3,0.9,0.6,1.2,0.9c0.3,0.3,0.7,0.9,1.3,1.7l1.3,2.2h-2.6l-1.6-2.4C139.9,51.6,139.4,51.1,139.2,50.8L139.2,50.8z M145.7,54.8V43.9h2.2v10.9H145.7
+		L145.7,54.8z M157.1,50.8l2.1,0.7c-0.3,1.2-0.8,2.1-1.6,2.6c-0.7,0.6-1.7,0.9-2.9,0.9c-1.5,0-2.6-0.5-3.6-1.5
+		c-0.9-0.9-1.4-2.3-1.4-4c0-1.8,0.5-3.2,1.4-4.2c0.9-1,2.1-1.5,3.7-1.5c1.4,0,2.5,0.4,3.3,1.2c0.5,0.4,0.9,1.1,1.2,2l-2.2,0.5
+		c-0.1-0.6-0.4-1-0.8-1.3c-0.4-0.3-0.9-0.4-1.5-0.4c-0.8,0-1.5,0.3-1.9,0.8c-0.5,0.6-0.8,1.5-0.8,2.8c0,1.3,0.3,2.3,0.8,2.9
+		c0.5,0.6,1.1,0.9,1.9,0.9c0.6,0,1-0.2,1.5-0.6C156.5,52.2,156.8,51.6,157.1,50.8z M139.2,43.9v1.8c-0.2,0-0.3,0-0.5,0H137v2.8h1.6
+		c0.2,0,0.4,0,0.6,0v2.3l0,0c-0.2-0.2-0.4-0.3-0.6-0.4c-0.3-0.1-0.6-0.1-1.1-0.1H137v4.6h-2.2V43.9H139.2L139.2,43.9z M77.9,55v-1.9
+		h0.1c0.8,0,1.6-0.3,2.1-0.9c0.5-0.6,0.8-1.6,0.8-2.8c0-1.2-0.3-2.2-0.8-2.8c-0.5-0.6-1.3-0.9-2.1-0.9h-0.1v-1.9
+		c1.6,0,2.9,0.5,3.9,1.5c0.9,0.9,1.4,2.3,1.4,4.1c0,1.8-0.5,3.1-1.4,4.1C80.8,54.5,79.5,55,77.9,55L77.9,55L77.9,55z M84.9,54.8
+		V43.9H93v1.8h-5.9v2.4h5.5V50h-5.5v3h6.1v1.8H84.9L84.9,54.8z M95.1,54.8V44h2.2v9h5.5v1.8H95.1L95.1,54.8z M104.4,54.8V43.9h8.1
+		v1.8h-5.9v2.4h5.5V50h-5.5v3h6.1v1.8H104.4L104.4,54.8z M121.5,50.8l2.1,0.7c-0.3,1.2-0.8,2.1-1.6,2.6c-0.7,0.6-1.7,0.9-2.9,0.9
+		c-1.5,0-2.7-0.5-3.6-1.5c-0.9-0.9-1.4-2.3-1.4-4c0-1.8,0.5-3.2,1.4-4.2c0.9-1,2.1-1.5,3.7-1.5c1.4,0,2.4,0.4,3.2,1.2
+		c0.5,0.4,0.9,1.1,1.2,2l-2.2,0.5c-0.1-0.6-0.4-1-0.8-1.3c-0.4-0.3-0.9-0.4-1.5-0.4c-0.8,0-1.5,0.3-1.9,0.8
+		c-0.5,0.6-0.7,1.5-0.7,2.8c0,1.3,0.2,2.3,0.7,2.9c0.5,0.6,1.2,0.9,1.9,0.9c0.6,0,1-0.2,1.5-0.6C121,52.2,121.3,51.6,121.5,50.8
+		L121.5,50.8z M128,54.8v-9.1h-3.2v-1.8h8.7v1.8h-3.2v9.1H128z M20.6,54.8V43.9h2.1l4.5,7.3v-7.3h2v10.9H27l-4.4-7.1v7.1H20.6
+		L20.6,54.8z M77.9,43.8v1.9c-0.9,0-1.6,0.3-2.1,0.9c-0.6,0.6-0.8,1.6-0.8,2.8c0,1.2,0.3,2.2,0.8,2.8c0.6,0.6,1.3,0.9,2.1,0.9V55
+		c-1.6,0-2.9-0.5-3.8-1.5c-0.9-0.9-1.5-2.3-1.5-4.1c0-1.1,0.2-2.1,0.5-2.8c0.3-0.6,0.6-1.1,1-1.5c0.5-0.4,0.9-0.8,1.4-0.9
+		C76.2,43.9,77,43.8,77.9,43.8L77.9,43.8L77.9,43.8z M31.6,43.9h2.1v5.9c0,0.9,0.1,1.6,0.1,1.8c0.1,0.4,0.3,0.8,0.7,1.1
+		c0.4,0.3,0.8,0.4,1.5,0.4c0.6,0,1.1-0.1,1.4-0.4c0.3-0.2,0.5-0.6,0.6-0.9c0.1-0.3,0.1-0.9,0.1-1.8v-6h2.2v5.7
+		c0,1.3-0.1,2.2-0.2,2.8c-0.1,0.5-0.3,0.9-0.7,1.3c-0.3,0.4-0.7,0.7-1.3,0.9C37.6,54.9,36.9,55,36,55c-1,0-1.8-0.1-2.4-0.4
+		c-0.6-0.2-1-0.5-1.3-0.9c-0.3-0.4-0.5-0.8-0.6-1.2c-0.2-0.6-0.2-1.6-0.2-2.8V43.9L31.6,43.9z M49.6,50.8l2.1,0.7
+		c-0.4,1.2-0.9,2.1-1.7,2.6c-0.7,0.6-1.7,0.9-2.9,0.9c-1.5,0-2.6-0.5-3.6-1.5c-0.9-0.9-1.4-2.3-1.4-4c0-1.8,0.5-3.2,1.4-4.2
+		c0.9-1,2.2-1.5,3.7-1.5c1.3,0,2.4,0.4,3.2,1.2c0.5,0.4,0.8,1.1,1.1,2l-2.2,0.5c-0.1-0.6-0.4-1-0.8-1.3c-0.4-0.3-0.9-0.4-1.5-0.4
+		c-0.8,0-1.5,0.3-2,0.8c-0.5,0.6-0.7,1.5-0.7,2.8c0,1.3,0.2,2.3,0.7,2.9c0.5,0.6,1.2,0.9,1.9,0.9c0.6,0,1-0.2,1.5-0.6
+		C49.1,52.2,49.4,51.6,49.6,50.8L49.6,50.8z M53.7,54.8V44h2.2v9h5.4v1.8H53.7L53.7,54.8z M62.9,54.8V43.9H71v1.8h-5.9v2.4h5.5V50
+		h-5.5v3h6.1v1.8H62.9z"/>
+</g>
+</svg>
+      </div>
+      <div class="header-center">
+        <h1>Planilla de Control - Unidades de Alarma</h1>
+      </div>
+      <div class="header-right">
+        <button onclick="toggleModalImg('modalTerminales')">Abrir Modal</button>
+      </div>
+    </header>
+    <h2>Información de la Unidad</h2>
+    <div class="panel-identificacion">
+      <table>
+        <tr>
+          <td>ID de la Unidad:</td>
+          <td><input type="text" /></td>
+        </tr>
+        <tr>
+          <td>Nombre de la Unidad:</td>
+          <td><input type="text" /></td>
+        </tr>
+      </table>
+    </div>
+    <!-- Más contenido aquí -->
+  </div>
+</body>
+</html>
